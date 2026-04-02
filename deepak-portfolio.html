@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Kumar | UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ec;
+    --accent: #c8f542;
+    --accent2: #ff6b35;
+    --muted: #6b6b6b;
+    --card-bg: #141414;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: var(--font-body); font-weight: 300; overflow-x: hidden; cursor: none; }
+
+  .cursor { position: fixed; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.15s ease, background 0.2s; transform: translate(-50%,-50%); }
+  .cursor-follower { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(200,245,66,0.35); border-radius: 50%; pointer-events: none; z-index: 9998; transition: transform 0.35s ease; transform: translate(-50%,-50%); }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 24px 60px; display: flex; justify-content: space-between; align-items: center; }
+  nav::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,10,0.97) 0%, transparent 100%); pointer-events: none; }
+  .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--white); text-decoration: none; position: relative; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 40px; list-style: none; position: relative; }
+  .nav-links a { color: rgba(245,242,236,0.5); text-decoration: none; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--accent) !important; color: var(--black) !important; padding: 10px 22px !important; border-radius: 100px; font-weight: 500 !important; }
+
+  /* HERO  2-col layout */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 120px 60px 80px; position: relative; overflow: hidden; gap: 40px; }
+  .hero-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-family: var(--font-display); font-size: clamp(120px,18vw,260px); font-weight: 800; color: rgba(255,255,255,0.015); white-space: nowrap; pointer-events: none; letter-spacing: -0.04em; user-select: none; }
+
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,245,66,0.08); border: 1px solid rgba(200,245,66,0.2); border-radius: 100px; padding: 8px 18px; font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 32px; width: fit-content; }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.8);} }
+
+  .hero-title { font-family: var(--font-display); font-size: clamp(48px,6vw,92px); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; margin-bottom: 36px; }
+  .hero-title .line-flex { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .hero-title .pill { background: var(--accent); color: var(--black); border-radius: 100px; padding: 6px 20px; font-size: clamp(15px,2.2vw,34px); font-weight: 700; display: inline-flex; align-items: center; transform: rotate(-2deg); flex-shrink: 0; }
+  .hero-sub { max-width: 460px; color: rgba(244,241,234,.75); font-size: 16px; line-height: 1.75; margin-bottom: 44px; }
+  .hero-actions { display: flex; gap: 14px; align-items: center; margin-bottom: 52px; }
+  .btn-primary { background: var(--accent); color: var(--black); padding: 15px 30px; border-radius: 100px; font-weight: 500; font-size: 14px; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,245,66,0.22); }
+  .btn-secondary { color: var(--white); padding: 15px 30px; border-radius: 100px; font-weight: 400; font-size: 14px; text-decoration: none; border: 1px solid rgba(255,255,255,0.14); transition: border-color 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.38); background: rgba(255,255,255,0.04); }
+  .hero-stats { display: flex; gap: 44px; border-top: 1px solid var(--border); padding-top: 32px; }
+  .stat-num { font-family: var(--font-display); font-size: 36px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* HERO RIGHT  Illustration */
+  .hero-right { display: flex; align-items: center; justify-content: center; position: relative; }
+  .hero-illustration { width: 100%; max-width: 580px; position: relative; }
+  .hero-illustration svg { width: 100%; height: auto; }
+
+  .float-card { position: absolute; background: rgba(18,18,18,0.92); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(14px); border-radius: 14px; padding: 13px 17px; animation: floatY 4s ease-in-out infinite; }
+  .float-card:nth-child(2){animation-delay:-1.8s;} .float-card:nth-child(3){animation-delay:-3.2s;}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+  .fc-top{top:4%;right:-16px;min-width:160px;} .fc-mid{bottom:30%;left:-20px;min-width:154px;} .fc-bot{bottom:6%;right:6px;min-width:148px;}
+  .fc-label{font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:5px;}
+  .fc-value{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--white);}
+  .fc-value span{color:var(--accent);}
+  .fc-mini{font-size:11px;color:rgba(245,242,236,0.45);margin-top:2px;}
+  .fc-bar{display:flex;gap:3px;margin-top:7px;align-items:flex-end;}
+  .fc-bar div{height:4px;border-radius:2px;background:var(--border);}
+  .fc-bar div.a{background:var(--accent);}
+  .fc-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:5px;animation:pulse 2s infinite;}
+
+  /* MARQUEE */
+  .marquee-section{padding:26px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;background:rgba(200,245,66,0.025);}
+  .marquee-track{display:flex;gap:0;animation:marquee 22s linear infinite;white-space:nowrap;}
+  .marquee-item{display:inline-flex;align-items:center;gap:18px;padding:0 26px;font-family:var(--font-display);font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,242,236,0.22);}
+  .marquee-item .dot{color:var(--accent);font-size:14px;}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* SECTION */
+  section{padding:110px 60px;}
+  .section-label{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:44px;}
+  .section-label::before{content:'';width:28px;height:1px;background:var(--accent);}
+  .section-title{font-family:var(--font-display);font-size:clamp(34px,4.5vw,60px);font-weight:800;letter-spacing:-0.03em;line-height:1;margin-bottom:16px;}
+
+  /* WORK GRID  6 case studies */
+  .work-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:16px;}
+  .work-count{color:rgba(245,242,236,0.38);font-size:14px;}
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;}
+  .work-card{background:var(--card-bg);padding:44px 44px 36px;position:relative;overflow:hidden;text-decoration:none;display:block;color:var(--white);transition:background 0.3s;}
+  .work-card:hover{background:#1b1b1b;}
+  .work-card:hover .work-arrow{transform:translate(4px,-4px);}
+  .work-card:hover .work-hover-line{width:100%;}
+  .work-card.featured{grid-column:1/-1;display:grid;grid-template-columns:55fr 45fr;gap:60px;align-items:center;background:#111;padding:56px;}
+  .work-card.featured:hover{background:#151515;}
+  .work-hover-line{position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--accent);transition:width 0.4s ease;}
+  .work-num{position:absolute;top:18px;right:24px;font-family:var(--font-display);font-size:80px;font-weight:800;color:rgba(255,255,255,0.03);letter-spacing:-0.04em;line-height:1;pointer-events:none;}
+  .work-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);background:rgba(200,245,66,0.06);border:1px solid rgba(200,245,66,0.13);padding:5px 13px;border-radius:100px;margin-bottom:18px;}
+  .work-title{font-family:var(--font-display);font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin-bottom:12px;}
+  .work-card.featured .work-title{font-size:clamp(26px,2.8vw,40px);}
+  .work-desc{color:rgba(244,241,234,.78);font-size:14px;line-height:1.65;margin-bottom:24px;}
+  .work-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--muted);letter-spacing:0.04em;margin-bottom:22px;}
+  .work-arrow{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid rgba(255,255,255,0.1);border-radius:50%;font-size:16px;transition:transform 0.25s ease;}
+
+  /* Work visual */
+  .work-visual{height:300px;background:rgba(200,245,66,0.03);border:1px solid rgba(200,245,66,0.07);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;}
+  .work-visual-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 29px,rgba(200,245,66,0.03) 30px),repeating-linear-gradient(90deg,transparent,transparent 29px,rgba(200,245,66,0.03) 30px);}
+  .work-visual-badge{background:var(--accent);color:var(--black);font-family:var(--font-display);font-weight:700;font-size:12px;padding:9px 20px;border-radius:100px;position:relative;z-index:1;letter-spacing:0.04em;}
+  .work-visual-sub{font-size:10px;color:rgba(200,245,66,0.3);letter-spacing:0.08em;text-align:center;margin-top:10px;position:relative;z-index:1;}
+
+  /* Small card illustration area */
+  .work-card-vis{height:150px;border-radius:10px;margin-bottom:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;}
+  .wv-1{background:rgba(200,245,66,0.04);border:1px solid rgba(200,245,66,0.08);}
+  .wv-2{background:rgba(255,107,53,0.04);border:1px solid rgba(255,107,53,0.08);}
+  .wv-3{background:rgba(100,149,237,0.05);border:1px solid rgba(100,149,237,0.1);}
+  .wv-4{background:rgba(180,120,255,0.05);border:1px solid rgba(180,120,255,0.09);}
+  .wv-5{background:rgba(50,220,150,0.05);border:1px solid rgba(50,220,150,0.09);}
+  .wv-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 19px,rgba(255,255,255,0.02) 20px),repeating-linear-gradient(90deg,transparent,transparent 19px,rgba(255,255,255,0.02) 20px);}
+
+  /* SKILLS */
+  .skills-section{background:#080808;}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
+  .skill-card{background:var(--card-bg);padding:36px 30px;}
+  .skill-icon{width:46px;height:46px;background:rgba(200,245,66,0.07);border:1px solid rgba(200,245,66,0.13);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;}
+  .skill-name{font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:9px;letter-spacing:-0.01em;}
+  .skill-desc{font-size:13px;color:rgba(245,242,236,0.37);line-height:1.6;}
+  .skill-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+  .skill-list li{font-size:11px;color:rgba(245,242,236,0.46);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);padding:5px 12px;border-radius:100px;}
+
+  /* PROCESS */
+  .process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:52px;border:1px solid var(--border);}
+  .process-step{padding:34px 26px;border-right:1px solid var(--border);}
+  .process-step:last-child{border-right:none;}
+  .process-step-num{font-family:var(--font-display);font-size:42px;font-weight:800;color:rgba(200,245,66,0.1);letter-spacing:-0.04em;line-height:1;margin-bottom:14px;}
+  .process-step-title{font-family:var(--font-display);font-size:15px;font-weight:700;margin-bottom:9px;}
+  .process-step-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+  /* ABOUT */
+  .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+  .about-portrait{aspect-ratio:3/4;background:var(--card-bg);border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;}
+  .portrait-initials{font-family:var(--font-display);font-size:110px;font-weight:800;color:rgba(200,245,66,0.06);letter-spacing:-0.04em;}
+  .portrait-tag{position:absolute;bottom:18px;left:18px;right:18px;background:rgba(10,10,10,0.88);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;justify-content:space-between;align-items:center;}
+  .portrait-tag-dot{width:10px;height:10px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+  .about-bio{font-size:16px;line-height:1.8;color:rgba(244,241,234,.78);margin-bottom:28px;}
+  .about-bio strong{color:var(--white);font-weight:500;}
+  .tools-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:13px;}
+  .tools-grid{display:flex;flex-wrap:wrap;gap:8px;}
+  .tool-chip{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:100px;padding:8px 17px;font-size:13px;color:rgba(244,241,234,.78);display:flex;align-items:center;gap:6px;transition:border-color 0.2s,background 0.2s,color 0.2s;}
+  .tool-chip:hover{border-color:rgba(200,245,66,0.3);background:rgba(200,245,66,0.05);color:var(--white);}
+
+  /* TESTIMONIALS */
+  .testimonials-section{background:#080808;}
+  .testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
+  .testimonial-card{background:var(--card-bg);padding:34px 30px;}
+  .stars{color:var(--accent);font-size:12px;margin-bottom:16px;letter-spacing:2px;}
+  .testimonial-quote{font-size:14px;line-height:1.75;color:rgba(244,241,234,.76);margin-bottom:26px;font-style:italic;}
+  .testimonial-author{display:flex;align-items:center;gap:12px;}
+  .author-avatar{width:40px;height:40px;border-radius:50%;background:rgba(200,245,66,0.12);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:13px;color:var(--accent);flex-shrink:0;}
+  .author-name{font-family:var(--font-display);font-weight:600;font-size:14px;margin-bottom:2px;}
+  .author-role{font-size:11px;color:var(--muted);}
+
+  /* CTA */
+  .cta-section{text-align:center;padding:130px 60px;position:relative;overflow:hidden;}
+  .cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(200,245,66,0.06) 0%,transparent 70%);pointer-events:none;}
+  .cta-title{font-family:var(--font-display);font-size:clamp(46px,7vw,94px);font-weight:800;letter-spacing:-0.04em;line-height:0.95;margin-bottom:26px;position:relative;}
+  .cta-title .accent{color:var(--accent);}
+  .cta-sub{font-size:17px;color:rgba(244,241,234,.7);margin-bottom:44px;position:relative;}
+  .cta-actions{display:flex;gap:14px;justify-content:center;position:relative;}
+  .social-links{display:flex;gap:12px;justify-content:center;margin-top:44px;}
+  .social-link{width:44px;height:44px;border:1px solid rgba(255,255,255,0.09);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;font-family:var(--font-display);transition:border-color 0.2s,color 0.2s,background 0.2s;}
+  .social-link:hover{border-color:var(--accent);color:var(--accent);background:rgba(200,245,66,0.05);}
+
+  .contact-form { margin-top: 44px; }
+  .contact-form form { display: flex; flex-direction: column; gap: 14px; max-width: 400px; margin: 0 auto; }
+  .contact-form input, .contact-form textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px 16px; color: var(--white); font-family: var(--font-body); font-size: 14px; }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); outline: none; }
+  .contact-form textarea { resize: vertical; min-height: 100px; }
+  .contact-form button { align-self: flex-start; }
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:34px 60px;display:flex;justify-content:space-between;align-items:center;}
+  .footer-logo{font-family:var(--font-display);font-weight:800;font-size:16px;}
+  .footer-logo span{color:var(--accent);}
+  .footer-copy{font-size:12px;color:var(--muted);}
+  .footer-links{display:flex;gap:26px;list-style:none;}
+  .footer-links a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+  .footer-links a:hover{color:var(--white);}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.6s ease,transform 0.6s ease;}
+  .reveal.visible{opacity:1;transform:none;}
+
+  @media(max-width:960px){
+    .hero{grid-template-columns:1fr;padding:120px 24px 60px;}
+    .hero-right{display:none;}
+    nav{padding:20px 24px;}
+    section{padding:68px 24px;}
+    .work-grid{grid-template-columns:1fr;}
+    .work-card.featured{grid-template-columns:1fr;}
+    .skills-grid,.testimonials-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .about-layout{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+    footer{flex-direction:column;gap:14px;text-align:center;}
+    .hero-stats{gap:22px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<nav>
+  <a href="#" class="nav-logo">DK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Let's talk</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-text">UX</div>
+
+  <div class="hero-left">
+    <div class="hero-badge">Available for new projects</div>
+    <h1 class="hero-title">
+      <div>Deepak</div>
+      <div class="line-flex">Kumar <div class="pill">✦ UX</div></div>
+      <div>Designer</div>
+    </h1>
+    <p class="hero-sub">9 years crafting enterprise products that merge clarity with elegance. From Albertsons to global fintech, I design systems that people actually love using.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn-primary">View Case Studies ↓</a>
+      <a href="https://www.dropbox.com/scl/fi/s0d3pvjlnomele9mx9wv9/Deepak-s-Resume.pdf?rlkey=gtpvcs80xcxg07si2hc3ftmb8&st=a73qazk0&dl=0" class="btn-secondary" target="_blank">Resume ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">9<span>+</span></div><div class="stat-label">Years Exp.</div></div>
+      <div><div class="stat-num">40<span>+</span></div><div class="stat-label">Products</div></div>
+      <div><div class="stat-num">12<span>+</span></div><div class="stat-label">Clients</div></div>
+      <div><div class="stat-num">3<span>x</span></div><div class="stat-label">Efficiency</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT  Illustration -->
+  <div class="hero-right">
+    <div class="hero-illustration">
+      <svg viewBox="0 0 580 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c8f542" stop-opacity="0.13"/>
+            <stop offset="100%" stop-color="#c8f542" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.07"/>
+            <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ambient glows -->
+        <ellipse cx="290" cy="300" rx="290" ry="270" fill="url(#glow1)"/>
+        <ellipse cx="420" cy="420" rx="160" ry="140" fill="url(#glow2)"/>
+
+        <!-- Grid dot pattern top-left -->
+        <g opacity="0.14">
+          <circle cx="44" cy="44" r="1.5" fill="#c8f542"/><circle cx="84" cy="44" r="1.5" fill="#c8f542"/><circle cx="124" cy="44" r="1.5" fill="#c8f542"/>
+          <circle cx="44" cy="84" r="1.5" fill="#c8f542"/><circle cx="84" cy="84" r="1.5" fill="#c8f542"/><circle cx="124" cy="84" r="1.5" fill="#c8f542"/>
+          <circle cx="44" cy="124" r="1.5" fill="#c8f542"/><circle cx="84" cy="124" r="1.5" fill="#c8f542"/><circle cx="124" cy="124" r="1.5" fill="#c8f542"/>
+        </g>
+        <!-- Grid dots bottom-right -->
+        <g opacity="0.11">
+          <circle cx="420" cy="500" r="1.5" fill="#c8f542"/><circle cx="460" cy="500" r="1.5" fill="#c8f542"/><circle cx="500" cy="500" r="1.5" fill="#c8f542"/><circle cx="540" cy="500" r="1.5" fill="#c8f542"/>
+          <circle cx="420" cy="540" r="1.5" fill="#c8f542"/><circle cx="460" cy="540" r="1.5" fill="#c8f542"/><circle cx="500" cy="540" r="1.5" fill="#c8f542"/><circle cx="540" cy="540" r="1.5" fill="#c8f542"/>
+        </g>
+
+        <!-- ── Main browser / screen ── -->
+        <rect x="60" y="80" width="420" height="296" rx="16" fill="#141414" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+        <!-- Browser chrome -->
+        <rect x="60" y="80" width="420" height="38" rx="16" fill="#1e1e1e"/>
+        <rect x="60" y="100" width="420" height="18" fill="#1e1e1e"/>
+        <!-- Traffic lights -->
+        <circle cx="88" cy="99" r="5.5" fill="#ff5f56"/><circle cx="105" cy="99" r="5.5" fill="#febc2d"/><circle cx="122" cy="99" r="5.5" fill="#27c83f"/>
+        <!-- URL bar -->
+        <rect x="148" y="89" width="210" height="20" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="253" y="103" font-size="9" fill="rgba(255,255,255,0.28)" text-anchor="middle" font-family="monospace">deepakfolio.framer.website</text>
+
+        <!-- ── Screen content mockup ── -->
+        <!-- Nav strip -->
+        <rect x="76" y="132" width="388" height="24" rx="4" fill="rgba(255,255,255,0.025)"/>
+        <rect x="86" y="138" width="44" height="12" rx="3" fill="rgba(200,245,66,0.35)"/>
+        <rect x="316" y="140" width="28" height="8" rx="2" fill="rgba(255,255,255,0.09)"/>
+        <rect x="350" y="140" width="28" height="8" rx="2" fill="rgba(255,255,255,0.09)"/>
+        <rect x="384" y="137" width="68" height="14" rx="7" fill="rgba(200,245,66,0.85)"/>
+        <!-- Title lines -->
+        <rect x="86" y="174" width="180" height="22" rx="4" fill="rgba(255,255,255,0.13)"/>
+        <rect x="86" y="202" width="220" height="22" rx="4" fill="rgba(255,255,255,0.09)"/>
+        <rect x="86" y="230" width="150" height="22" rx="4" fill="rgba(255,255,255,0.06)"/>
+        <!-- Subtitle lines -->
+        <rect x="86" y="265" width="170" height="7" rx="2" fill="rgba(255,255,255,0.05)"/>
+        <rect x="86" y="277" width="200" height="7" rx="2" fill="rgba(255,255,255,0.04)"/>
+        <rect x="86" y="289" width="140" height="7" rx="2" fill="rgba(255,255,255,0.03)"/>
+        <!-- CTA buttons -->
+        <rect x="86" y="308" width="108" height="30" rx="15" fill="rgba(200,245,66,0.88)"/>
+        <rect x="202" y="308" width="94" height="30" rx="15" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+        <!-- Illustration area on right of screen -->
+        <rect x="308" y="166" width="156" height="172" rx="10" fill="rgba(200,245,66,0.035)" stroke="rgba(200,245,66,0.08)" stroke-width="1"/>
+        <!-- Abstract circles inside -->
+        <circle cx="386" cy="240" r="36" fill="none" stroke="rgba(200,245,66,0.12)" stroke-width="1.5"/>
+        <circle cx="386" cy="240" r="22" fill="rgba(200,245,66,0.06)" stroke="rgba(200,245,66,0.1)" stroke-width="1"/>
+        <circle cx="386" cy="240" r="8" fill="rgba(200,245,66,0.5)"/>
+        <line x1="386" y1="204" x2="386" y2="188" stroke="rgba(200,245,66,0.22)" stroke-width="1.5"/>
+        <line x1="422" y1="240" x2="438" y2="240" stroke="rgba(200,245,66,0.22)" stroke-width="1.5"/>
+        <line x1="386" y1="276" x2="386" y2="294" stroke="rgba(200,245,66,0.15)" stroke-width="1.5"/>
+        <text x="386" y="178" font-size="8" fill="rgba(200,245,66,0.5)" text-anchor="middle" font-family="sans-serif">USER</text>
+
+        <!-- ── Components below screen ── -->
+        <!-- Component card left -->
+        <rect x="42" y="404" width="190" height="108" rx="12" fill="#1a1a1a" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="58" y="424" font-size="8" fill="rgba(200,245,66,0.55)" font-family="'DM Sans',sans-serif" letter-spacing="1.5">COMPONENT</text>
+        <rect x="58" y="432" width="108" height="10" rx="3" fill="rgba(255,255,255,0.1)"/>
+        <rect x="58" y="447" width="148" height="7" rx="2" fill="rgba(255,255,255,0.06)"/>
+        <rect x="58" y="459" width="128" height="7" rx="2" fill="rgba(255,255,255,0.04)"/>
+        <!-- Color swatches -->
+        <rect x="58" y="474" width="18" height="18" rx="4" fill="rgba(200,245,66,0.85)"/>
+        <rect x="82" y="474" width="18" height="18" rx="4" fill="rgba(255,107,53,0.85)"/>
+        <rect x="106" y="474" width="18" height="18" rx="4" fill="rgba(100,149,237,0.85)"/>
+        <rect x="130" y="474" width="18" height="18" rx="4" fill="rgba(180,120,255,0.85)"/>
+        <rect x="154" y="474" width="18" height="18" rx="4" fill="rgba(50,220,150,0.85)"/>
+
+        <!-- User flow card -->
+        <rect x="252" y="404" width="230" height="100" rx="12" fill="#1a1a1a" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <text x="268" y="424" font-size="8" fill="rgba(200,245,66,0.55)" font-family="'DM Sans',sans-serif" letter-spacing="1.5">USER FLOW</text>
+        <!-- flow nodes -->
+        <rect x="266" y="432" width="36" height="20" rx="5" fill="rgba(200,245,66,0.2)" stroke="rgba(200,245,66,0.3)" stroke-width="1"/>
+        <line x1="302" y1="442" x2="318" y2="442" stroke="rgba(200,245,66,0.4)" stroke-width="1.5"/>
+        <rect x="318" y="432" width="36" height="20" rx="5" fill="rgba(255,255,255,0.07)"/>
+        <line x1="354" y1="442" x2="370" y2="442" stroke="rgba(200,245,66,0.3)" stroke-width="1.5"/>
+        <rect x="370" y="432" width="36" height="20" rx="5" fill="rgba(255,255,255,0.07)"/>
+        <line x1="406" y1="442" x2="422" y2="442" stroke="rgba(200,245,66,0.25)" stroke-width="1.5"/>
+        <rect x="422" y="432" width="36" height="20" rx="5" fill="rgba(255,107,53,0.18)" stroke="rgba(255,107,53,0.25)" stroke-width="1"/>
+        <text x="284" y="446" font-size="7" fill="rgba(200,245,66,0.8)" text-anchor="middle" font-family="monospace">A</text>
+        <text x="336" y="446" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle" font-family="monospace">B</text>
+        <text x="388" y="446" font-size="7" fill="rgba(255,255,255,0.4)" text-anchor="middle" font-family="monospace">C</text>
+        <text x="440" y="446" font-size="7" fill="rgba(255,107,53,0.7)" text-anchor="middle" font-family="monospace">D</text>
+        <!-- progress bar -->
+        <rect x="266" y="468" width="180" height="6" rx="3" fill="rgba(255,255,255,0.05)"/>
+        <rect x="266" y="468" width="124" height="6" rx="3" fill="rgba(200,245,66,0.65)"/>
+        <text x="266" y="490" font-size="8" fill="rgba(255,255,255,0.2)" font-family="'DM Sans',sans-serif">67% completion</text>
+
+        <!-- ── Persona orbit circle ── -->
+        <circle cx="510" cy="290" r="58" fill="none" stroke="rgba(200,245,66,0.06)" stroke-width="1.5"/>
+        <circle cx="510" cy="290" r="40" fill="none" stroke="rgba(200,245,66,0.04)" stroke-width="1"/>
+        <circle cx="510" cy="290" r="24" fill="rgba(200,245,66,0.05)"/>
+        <text x="510" y="295" font-size="9" fill="rgba(200,245,66,0.45)" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="bold">USER</text>
+        <!-- orbit dot animated -->
+        <circle cx="510" cy="232" r="6" fill="rgba(200,245,66,0.75)">
+          <animateTransform attributeName="transform" type="rotate" from="0 510 290" to="360 510 290" dur="8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="510" cy="232" r="2.5" fill="white">
+          <animateTransform attributeName="transform" type="rotate" from="0 510 290" to="360 510 290" dur="8s" repeatCount="indefinite"/>
+        </circle>
+        <!-- second orbit dot -->
+        <circle cx="510" cy="348" r="4" fill="rgba(255,107,53,0.7)">
+          <animateTransform attributeName="transform" type="rotate" from="180 510 290" to="540 510 290" dur="12s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Annotation lines -->
+        <line x1="464" y1="205" x2="516" y2="165" stroke="rgba(200,245,66,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+        <circle cx="518" cy="163" r="3" fill="rgba(200,245,66,0.5)"/>
+        <text x="526" y="168" font-size="9" fill="rgba(200,245,66,0.4)" font-family="'DM Sans',sans-serif">Hero</text>
+
+        <!-- Sparkles -->
+        <text x="532" y="76" font-size="20" fill="rgba(200,245,66,0.38)" font-family="sans-serif">✦</text>
+        <text x="18" y="388" font-size="13" fill="rgba(200,245,66,0.22)" font-family="sans-serif">✦</text>
+        <text x="252" y="60" font-size="11" fill="rgba(255,255,255,0.1)" font-family="sans-serif">✦</text>
+
+        <!-- Status bar at bottom -->
+        <rect x="60" y="528" width="420" height="48" rx="12" fill="#141414" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+        <circle cx="94" cy="552" r="8" fill="rgba(200,245,66,0.12)" stroke="rgba(200,245,66,0.3)" stroke-width="1"/>
+        <circle cx="94" cy="552" r="3.5" fill="rgba(200,245,66,0.85)"/>
+        <rect x="112" y="547" width="130" height="10" rx="3" fill="rgba(255,255,255,0.07)"/>
+        <rect x="252" y="547" width="70" height="10" rx="3" fill="rgba(255,255,255,0.04)"/>
+        <rect x="388" y="542" width="72" height="20" rx="10" fill="rgba(200,245,66,0.88)"/>
+        <text x="424" y="556" font-size="8.5" fill="#0a0a0a" text-anchor="middle" font-family="'DM Sans',sans-serif" font-weight="bold">Hire Me</text>
+      </svg>
+
+      <!-- Floating info cards -->
+      <div class="float-card fc-top">
+        <div class="fc-label">Projects Shipped</div>
+        <div class="fc-value"><span>40</span>+ Products</div>
+        <div class="fc-bar">
+          <div class="a" style="width:32px;height:4px"></div>
+          <div class="a" style="width:22px;height:4px"></div>
+          <div class="a" style="width:38px;height:4px"></div>
+          <div style="width:14px;height:4px;background:rgba(255,255,255,0.08);border-radius:2px"></div>
+        </div>
+      </div>
+
+      <div class="float-card fc-mid">
+        <div class="fc-label"><span class="fc-dot"></span>Available now</div>
+        <div class="fc-value" style="font-size:15px">Senior UX Role</div>
+        <div class="fc-mini">Delhi · Remote OK</div>
+      </div>
+
+      <div class="float-card fc-bot">
+        <div class="fc-label">Experience</div>
+        <div class="fc-value"><span>9</span> Years</div>
+        <div class="fc-mini">Enterprise + Consumer</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot">✦</span>UX Strategy</span><span class="marquee-item"><span class="dot">✦</span>Design Systems</span><span class="marquee-item"><span class="dot">✦</span>User Research</span><span class="marquee-item"><span class="dot">✦</span>Prototyping</span><span class="marquee-item"><span class="dot">✦</span>Accessibility</span><span class="marquee-item"><span class="dot">✦</span>Enterprise UX</span><span class="marquee-item"><span class="dot">✦</span>Product Design</span><span class="marquee-item"><span class="dot">✦</span>Interaction Design</span>
+    <span class="marquee-item"><span class="dot">✦</span>UX Strategy</span><span class="marquee-item"><span class="dot">✦</span>Design Systems</span><span class="marquee-item"><span class="dot">✦</span>User Research</span><span class="marquee-item"><span class="dot">✦</span>Prototyping</span><span class="marquee-item"><span class="dot">✦</span>Accessibility</span><span class="marquee-item"><span class="dot">✦</span>Enterprise UX</span><span class="marquee-item"><span class="dot">✦</span>Product Design</span><span class="marquee-item"><span class="dot">✦</span>Interaction Design</span>
+  </div>
+</div>
+
+<!-- ══════════════ WORK  6 CASE STUDIES ══════════════ -->
+<section id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-label">Selected Work</div>
+      <h2 class="section-title reveal">Case Studies</h2>
+    </div>
+    <div class="work-count reveal">6 Projects · 2019–2025</div>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- 01 FEATURED full-width -->
+    <a href="case-study-albertsons.html" class="work-card featured reveal">
+      <div>
+        <div class="work-tag">✦ Enterprise · 2023–2025</div>
+        <div class="work-num">01</div>
+        <h3 class="work-title">Albertsons MSP <br>Promotion Portal</h3>
+        <p class="work-desc">A unified platform transforming fragmented promotion and allowance workflows for merchants, suppliers, and specialists into one seamless enterprise experience from research to launch.</p>
+        <div class="work-meta"><span>⬡ UX/UI Design</span><span>⬡ Design System</span><span>⬡ Agile</span><span>⬡ Research</span></div>
+        <div class="work-arrow">↗</div>
+      </div>
+      <div class="work-visual">
+        <div class="work-visual-grid"></div>
+        <div style="text-align:center;position:relative;z-index:1">
+          <div class="work-visual-badge">View Case Study</div>
+          <div class="work-visual-sub">ALBERTSONS · MSP · ENTERPRISE</div>
+        </div>
+      </div>
+      <div class="work-hover-line"></div>
+    </a>
+
+    <!-- 02 -->
+    <a href="albertsons-uds-casestudy-v2.html" class="work-card reveal">
+      <div class="work-card-vis wv-1">
+        <div class="wv-grid"></div>
+        <svg width="88" height="56" viewBox="0 0 88 56" fill="none" style="position:relative;z-index:1">
+          <rect x="0" y="16" width="18" height="40" rx="3" fill="rgba(200,245,66,0.35)"/>
+          <rect x="23" y="0" width="18" height="56" rx="3" fill="rgba(200,245,66,0.6)"/>
+          <rect x="46" y="22" width="18" height="34" rx="3" fill="rgba(200,245,66,0.28)"/>
+          <rect x="69" y="8" width="18" height="48" rx="3" fill="rgba(200,245,66,0.5)"/>
+        </svg>
+      </div>
+      <div class="work-tag">✦ Design System · 2022–2023</div>
+      <div class="work-num">02</div>
+      <h3 class="work-title">Unified Design System</h3>
+        <p class="work-desc">A comprehensive design language shared across 8+ product teams, with tokens, components, documentation, and governance.</p>
+      <div class="work-meta"><span>⬡ Design Systems</span><span>⬡ Tokens</span><span>⬡ Docs</span></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-hover-line"></div>
+    </a>
+
+    <!-- 03 -->
+    <a href="#" class="work-card reveal">
+      <div class="work-card-vis wv-2">
+        <div class="wv-grid"></div>
+        <svg width="64" height="74" viewBox="0 0 64 74" fill="none" style="position:relative;z-index:1">
+          <rect x="6" y="2" width="52" height="70" rx="9" fill="rgba(255,107,53,0.1)" stroke="rgba(255,107,53,0.3)" stroke-width="1.5"/>
+          <rect x="16" y="14" width="32" height="7" rx="3" fill="rgba(255,107,53,0.55)"/>
+          <rect x="16" y="26" width="26" height="4" rx="2" fill="rgba(255,255,255,0.14)"/>
+          <rect x="16" y="34" width="32" height="4" rx="2" fill="rgba(255,255,255,0.09)"/>
+          <rect x="16" y="46" width="32" height="16" rx="5" fill="rgba(255,107,53,0.18)"/>
+          <circle cx="48" cy="62" r="10" fill="rgba(255,107,53,0.7)"/>
+          <text x="48" y="66" font-size="12" fill="white" text-anchor="middle" font-family="sans-serif">+</text>
+        </svg>
+      </div>
+      <div class="work-tag">✦ Consumer App · 2021</div>
+      <div class="work-num">03</div>
+      <h3 class="work-title">FridgeMate · Smart Kitchen</h3>
+      <p class="work-desc">AI-powered mobile app reducing food waste by tracking expiry dates and generating recipes from available ingredients.</p>
+      <div class="work-meta"><span>⬡ Mobile UX</span><span>⬡ AI Features</span><span>⬡ iOS</span></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-hover-line"></div>
+    </a>
+
+    <!-- 04 -->
+    <a href="#" class="work-card reveal">
+      <div class="work-card-vis wv-3">
+        <div class="wv-grid"></div>
+        <svg width="104" height="64" viewBox="0 0 104 64" fill="none" style="position:relative;z-index:1">
+          <rect x="2" y="2" width="44" height="26" rx="5" fill="rgba(100,149,237,0.18)" stroke="rgba(100,149,237,0.3)" stroke-width="1"/>
+          <rect x="54" y="2" width="48" height="26" rx="5" fill="rgba(100,149,237,0.12)" stroke="rgba(100,149,237,0.2)" stroke-width="1"/>
+          <rect x="2" y="36" width="100" height="26" rx="5" fill="rgba(100,149,237,0.09)" stroke="rgba(100,149,237,0.15)" stroke-width="1"/>
+          <circle cx="18" cy="49" r="7" fill="rgba(100,149,237,0.45)"/>
+          <rect x="32" y="45" width="52" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+          <rect x="32" y="53" width="32" height="3" rx="1.5" fill="rgba(255,255,255,0.06)"/>
+        </svg>
+      </div>
+      <div class="work-tag">✦ Fintech · 2020–2021</div>
+      <div class="work-num">04</div>
+      <h3 class="work-title">PayFlow · Banking Dashboard</h3>
+      <p class="work-desc">Redesigning a fintech dashboard for 500K+ users, simplifying complex financial data into clear, actionable insights.</p>
+      <div class="work-meta"><span>⬡ Dashboard UX</span><span>⬡ Data Viz</span><span>⬡ Fintech</span></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-hover-line"></div>
+    </a>
+
+    <!-- 05 -->
+    <a href="#" class="work-card reveal">
+      <div class="work-card-vis wv-4">
+        <div class="wv-grid"></div>
+        <svg width="88" height="74" viewBox="0 0 88 74" fill="none" style="position:relative;z-index:1">
+          <circle cx="44" cy="37" r="32" fill="none" stroke="rgba(180,120,255,0.2)" stroke-width="1.5"/>
+          <circle cx="44" cy="37" r="20" fill="rgba(180,120,255,0.09)" stroke="rgba(180,120,255,0.18)" stroke-width="1"/>
+          <circle cx="44" cy="37" r="9" fill="rgba(180,120,255,0.45)"/>
+          <line x1="44" y1="5" x2="44" y2="18" stroke="rgba(180,120,255,0.4)" stroke-width="1.5"/>
+          <line x1="44" y1="56" x2="44" y2="69" stroke="rgba(180,120,255,0.4)" stroke-width="1.5"/>
+          <line x1="12" y1="37" x2="25" y2="37" stroke="rgba(180,120,255,0.4)" stroke-width="1.5"/>
+          <line x1="63" y1="37" x2="76" y2="37" stroke="rgba(180,120,255,0.4)" stroke-width="1.5"/>
+          <circle cx="44" cy="5" r="4" fill="rgba(180,120,255,0.8)"/><circle cx="76" cy="37" r="4" fill="rgba(180,120,255,0.8)"/>
+        </svg>
+      </div>
+      <div class="work-tag">✦ SaaS · 2019–2020</div>
+      <div class="work-num">05</div>
+      <h3 class="work-title">OpsCore · B2B SaaS Platform</h3>
+      <p class="work-desc">End-to-end UX for an operations platform, cutting task completion time by 40% through research-led redesign.</p>
+      <div class="work-meta"><span>⬡ B2B SaaS</span><span>⬡ Research</span><span>⬡ Usability</span></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-hover-line"></div>
+    </a>
+
+    <!-- 06 -->
+    <a href="#" class="work-card reveal">
+      <div class="work-card-vis wv-5">
+        <div class="wv-grid"></div>
+        <svg width="96" height="64" viewBox="0 0 96 64" fill="none" style="position:relative;z-index:1">
+          <rect x="4" y="10" width="88" height="44" rx="7" fill="rgba(50,220,150,0.06)" stroke="rgba(50,220,150,0.15)" stroke-width="1"/>
+          <rect x="14" y="20" width="28" height="9" rx="3" fill="rgba(50,220,150,0.45)"/>
+          <rect x="14" y="33" width="36" height="6" rx="2" fill="rgba(255,255,255,0.1)"/>
+          <rect x="14" y="43" width="22" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <!-- avatar stack -->
+          <circle cx="66" cy="32" r="12" fill="rgba(50,220,150,0.25)" stroke="rgba(50,220,150,0.4)" stroke-width="1.5"/>
+          <circle cx="80" cy="32" r="12" fill="rgba(50,220,150,0.18)" stroke="rgba(50,220,150,0.3)" stroke-width="1.5"/>
+          <circle cx="73" cy="22" r="7" fill="rgba(50,220,150,0.55)"/>
+        </svg>
+      </div>
+      <div class="work-tag">✦ Healthcare · 2019</div>
+      <div class="work-num">06</div>
+      <h3 class="work-title">MedLink · Patient Portal</h3>
+      <p class="work-desc">Redesigning a healthcare portal for 200K patients across 3 hospital systems, focused on accessibility and WCAG compliance.</p>
+      <div class="work-meta"><span>⬡ Healthcare UX</span><span>⬡ Accessibility</span><span>⬡ WCAG</span></div>
+      <div class="work-arrow">↗</div>
+      <div class="work-hover-line"></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="skills-section">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title reveal">What I Bring</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">◈</div><div class="skill-name">UX Strategy</div><p class="skill-desc">Translating business goals into scalable experiences from discovery to delivery.</p><ul class="skill-list"><li>User Research</li><li>Journey Mapping</li><li>Competitive Analysis</li><li>Personas</li></ul></div>
+    <div class="skill-card reveal"><div class="skill-icon">⬡</div><div class="skill-name">Design Systems</div><p class="skill-desc">Building scalable component libraries and tokens that bring consistency across large product teams.</p><ul class="skill-list"><li>Figma Components</li><li>Token Architecture</li><li>Documentation</li><li>Accessibility</li></ul></div>
+    <div class="skill-card reveal"><div class="skill-icon">◎</div><div class="skill-name">Interaction Design</div><p class="skill-desc">Crafting micro-interactions and prototypes that communicate complex flows intuitively.</p><ul class="skill-list"><li>Prototyping</li><li>Motion Design</li><li>User Testing</li><li>Heuristics</li></ul></div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="section-label">How I Work</div>
+  <h2 class="section-title reveal">The Design Process</h2>
+  <div class="process-grid reveal">
+    <div class="process-step"><div class="process-step-num">01</div><div class="process-step-title">Research</div><p class="process-step-desc">Stakeholder interviews, user research, competitive analysis to define the real problem.</p></div>
+    <div class="process-step"><div class="process-step-num">02</div><div class="process-step-title">Ideate</div><p class="process-step-desc">Sketches, flows, and IA mapping, rapid ideation grounded in user needs.</p></div>
+    <div class="process-step"><div class="process-step-num">03</div><div class="process-step-title">Design</div><p class="process-step-desc">High-fidelity screens, interaction specs, component library built for scale.</p></div>
+    <div class="process-step"><div class="process-step-num">04</div><div class="process-step-title">Test</div><p class="process-step-desc">Usability testing, accessibility review, stakeholder validation and iteration.</p></div>
+    <div class="process-step"><div class="process-step-num">05</div><div class="process-step-title">Ship</div><p class="process-step-desc">Dev handoff, QA collaboration, measuring impact post-launch.</p></div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" style="background:#080808;">
+  <div class="section-label">About Me</div>
+  <div class="about-layout">
+    <div class="about-portrait reveal">
+      <img src="webimage.jpeg" alt="Deepak Kumar" style="width:100%;height:100%;object-fit:cover;">
+      <div class="portrait-tag">
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:17px">Deepak Kumar</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">Senior UX Designer · Delhi, IN</div>
+        </div>
+        <div class="portrait-tag-dot"></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label" style="margin-bottom:20px">The Human Behind the Work</div>
+      <p class="about-bio">I'm a <strong>UX Designer with 9 years of experience</strong> building enterprise and consumer products that people actually want to use. My work spans <strong>fintech, retail, healthcare, and SaaS</strong>, always anchored in deep research and systems thinking.</p>
+      <p class="about-bio">I've worked with Albertsons, contributed to unified design systems across large orgs, and I obsess over the detail that most people skip. I believe great UX is invisible when done right.</p>
+      <div class="tools-label" style="margin-top:28px">Tools & Stack</div>
+      <div class="tools-grid">
+        <div class="tool-chip"><span>◈</span>Figma</div><div class="tool-chip"><span>◎</span>Maze</div><div class="tool-chip"><span>⬡</span>Miro</div><div class="tool-chip"><span>◈</span>Framer</div><div class="tool-chip"><span>◎</span>ProtoPie</div><div class="tool-chip"><span>⬡</span>Principle</div><div class="tool-chip"><span>◈</span>Notion</div><div class="tool-chip"><span>◎</span>Jira</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+  <div class="section-label">What People Say</div>
+  <h2 class="section-title reveal">Testimonials</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal"><div class="stars">★ ★ ★ ★ ★</div><p class="testimonial-quote">"Deepak's ability to translate complex enterprise workflows into intuitive experiences is exceptional, both strategic and pixel-perfect."</p><div class="testimonial-author"><div class="author-avatar">AK</div><div><div class="author-name">Arun Kapoor</div><div class="author-role">Product Director, Albertsons</div></div></div></div>
+    <div class="testimonial-card reveal"><div class="stars">★ ★ ★ ★ ★</div><p class="testimonial-quote">"He doesn't just design screens; he redesigns how teams think about user problems. Deepak elevated our entire product culture."</p><div class="testimonial-author"><div class="author-avatar">SR</div><div><div class="author-name">Sneha Rao</div><div class="author-role">Head of Design, Fintech Startup</div></div></div></div>
+    <div class="testimonial-card reveal"><div class="stars">★ ★ ★ ★ ★</div><p class="testimonial-quote">"His design system work saved us months of dev time. Clean, accessible, built to scale, exactly what we needed."</p><div class="testimonial-author"><div class="author-avatar">MT</div><div><div class="author-name">Michael Torres</div><div class="author-role">Engineering Lead, SaaS Platform</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <h2 class="cta-title reveal">Let's Build<br><span class="accent">Something</span><br>Remarkable</h2>
+  <p class="cta-sub reveal">Open to senior UX roles, agency collabs & freelance projects.</p>
+  <div class="cta-actions reveal">
+    <a href="mailto:thedeepak21@gmail.com" class="btn-primary">Say Hello ↗</a>
+    <a href="https://www.linkedin.com/in/thedeepak21/" class="btn-secondary" target="_blank">LinkedIn</a>
+  </div>
+  <div class="contact-form reveal">
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </div>
+  <div class="social-links reveal">
+    <a href="https://www.linkedin.com/in/thedeepak21/" target="_blank" class="social-link">in</a>
+    <a href="https://medium.com/@thedeepak21" target="_blank" class="social-link">M</a>
+    <a href="https://twitter.com/thedeepak157" target="_blank" class="social-link">𝕏</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DK<span>.</span></div>
+  <ul class="footer-links"><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="footer-copy">© 2026 Deepak Kumar · @thedeepak57</div>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursor-follower');
+  let mx=0,my=0,fx=0,fy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function af(){fx+=(mx-fx)*0.12;fy+=(my-fy)*0.12;follower.style.left=fx+'px';follower.style.top=fy+'px';requestAnimationFrame(af);})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.style.transform='translate(-50%,-50%) scale(2)';cursor.style.background='#ff6b35';});
+    el.addEventListener('mouseleave',()=>{cursor.style.transform='translate(-50%,-50%) scale(1)';cursor.style.background='var(--accent)';});
+  });
+  const reveals=document.querySelectorAll('.reveal');
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),60);}),{threshold:0.07});
+  reveals.forEach(r=>obs.observe(r));
+  document.querySelectorAll('.work-grid,.skills-grid,.testimonials-grid').forEach(g=>{g.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*0.075)+'s';});});
+</script>
+</body>
+</html>
